@@ -45,6 +45,24 @@
   </div>
 </section>
 
+<section class="brand-marquee" aria-label="Builders">
+  <p class="brand-kicker">Builders across NCR</p>
+  <div class="marquee">
+    <ul class="marquee-track">
+      @for (brand of brands; track brand.name) {
+        <li>
+          <img [src]="brand.logo" [alt]="brand.name" />
+        </li>
+      }
+      @for (brand of brands; track brand.name + '-2') {
+        <li aria-hidden="true">
+          <img [src]="brand.logo" alt="" />
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
 <section class="section section-stone">
   <div class="container">
     <div class="section-head">

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 48" role="img" aria-label="Sobha">
+  <rect x="4" y="10" width="24" height="28" rx="2" fill="#3d6b66"/>
+  <rect x="8" y="15" width="5" height="5" fill="#f6f3ed"/>
+  <rect x="16" y="15" width="5" height="5" fill="#f6f3ed"/>
+  <rect x="8" y="23" width="5" height="5" fill="#f6f3ed"/>
+  <rect x="16" y="23" width="5" height="5" fill="#f6f3ed"/>
+  <text x="40" y="31" fill="#0b1c2c" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="600">Sobha</text>
+</svg>

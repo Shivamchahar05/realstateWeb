@@ -20,6 +20,7 @@ interface TypeSpot {
   image: string;
 }
 
+
 @Component({
   selector: 'app-home',
   imports: [RouterLink, FormsModule, InrCurrencyPipe],
@@ -41,6 +42,17 @@ export class HomeComponent implements OnInit {
   featured: Property[] = [];
   featuredLoading = true;
   guides: BlogCard[] = [];
+
+  readonly brands = [
+    { name: 'DLF', logo: 'assets/brands/dlf.svg' },
+    { name: 'Godrej', logo: 'assets/brands/godrej.svg' },
+    { name: 'M3M', logo: 'assets/brands/m3m.svg' },
+    { name: 'Sobha', logo: 'assets/brands/sobha.svg' },
+    { name: 'Tata Housing', logo: 'assets/brands/tata.svg' },
+    { name: 'Prestige', logo: 'assets/brands/prestige.svg' },
+    { name: 'ATS', logo: 'assets/brands/ats.svg' },
+    { name: 'Elan', logo: 'assets/brands/elan.svg' },
+  ];
 
   readonly cities: CitySpot[] = [
     {

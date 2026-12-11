@@ -1,0 +1,82 @@
+@if (open()) {
+  <section class="chat-panel" role="dialog" aria-label="Meera">
+    <header class="chat-head">
+      <div>
+        <strong>Meera</strong>
+        <p>Titlefolio</p>
+      </div>
+      <button type="button" class="chat-close" (click)="close()">Close</button>
+    </header>
+
+    <div class="chat-log">
+      @if (!turns().length) {
+        <p class="chat-hello">Hi. Batao, kaunsa sheher dekh rahe ho, kitne BHK, aur budget kitna hai?</p>
+        <div class="chat-prompts">
+          @for (prompt of prompts; track prompt) {
+            <button type="button" (click)="usePrompt(prompt)">{{ prompt }}</button>
+          }
+        </div>
+      }
+      @for (turn of turns(); track $index) {
+        <article class="bubble" [class.is-user]="turn.role === 'user'">
+          <p>{{ turn.content }}</p>
+          @if (turn.homes.length) {
+            <ul class="home-list">
+              @for (home of turn.homes; track home.id) {
+                <li>
+                  <a [routerLink]="home.path" (click)="close()">
+                    <strong>{{ home.title }}</strong>
+                    <span>{{ home.locality }}, {{ home.city }}</span>
+                    <em>{{ home.priceLabel }}{{ home.bhk ? ' · ' + home.bhk + ' BHK' : '' }}</em>
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+          @if (turn.links.length) {
+            <div class="chat-links">
+              @for (link of turn.links; track link.path) {
+                <a [routerLink]="link.path" (click)="close()">{{ link.label }}</a>
+              }
+            </div>
+          }
+        </article>
+      }
+      @if (sending()) {
+        <p class="chat-wait">Ek second…</p>
+      }
+      @if (error()) {
+        <p class="chat-error">{{ error() }}</p>
+      }
+    </div>
+
+    <form class="chat-form" (submit)="onSubmit($event)">
+      <textarea
+        rows="2"
+        [value]="draft()"
+        (input)="onDraft($event)"
+        (keydown)="onKeydown($event)"
+        placeholder="2 BHK in Noida under 1 Cr"
+        [disabled]="sending()"
+      ></textarea>
+      <button type="submit" [disabled]="sending() || !draft().trim()">Send</button>
+    </form>
+  </section>
+}
+
+@if (!open() && nudge()) {
+  <div class="chat-nudge">
+    <button type="button" class="nudge-text" (click)="toggle()">How may I help you?</button>
+    <button type="button" class="nudge-x" aria-label="Dismiss" (click)="hideNudge($event)">×</button>
+  </div>
+}
+
+<button
+  type="button"
+  class="chat-launch"
+  [class.is-idle]="!open()"
+  (click)="toggle()"
+  [attr.aria-expanded]="open()"
+>
+  {{ open() ? 'Close' : 'Message Meera' }}
+</button>
